@@ -1,10 +1,9 @@
+import { TicTacToe } from "@/components/tic-tac-toe";
+
 export default function HomePage() {
   return (
-    <main>
-      <h1>lucent-hub-0ao0</h1>
-      <p>
-        Next.js App Router scaffold — the agent will implement your request here.
-      </p>
+    <main className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
+      <TicTacToe />
     </main>
   );
 }
