@@ -57,6 +57,27 @@ export function TicTacToe() {
     applyMove(index, current);
   };
 
+  const handleCellKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    const row = Math.floor(index / 3);
+    const col = index % 3;
+    let next = index;
+
+    if (event.key === "ArrowRight") next = row * 3 + ((col + 1) % 3);
+    else if (event.key === "ArrowLeft") next = row * 3 + ((col + 2) % 3);
+    else if (event.key === "ArrowDown") next = ((row + 1) % 3) * 3 + col;
+    else if (event.key === "ArrowUp") next = ((row + 2) % 3) * 3 + col;
+    else return;
+
+    event.preventDefault();
+    const target = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+      '[role="gridcell"]',
+    )?.[next];
+    target?.focus();
+  };
+
   useEffect(() => {
     if (mode !== "cpu" || gameOver || current !== "O") return;
 
@@ -204,6 +225,7 @@ export function TicTacToe() {
               }
               disabled={disabled}
               onClick={() => handleCellClick(index)}
+              onKeyDown={(event) => handleCellKeyDown(event, index)}
               className={cn(
                 "flex size-20 items-center justify-center rounded-xl border text-4xl font-bold transition-all sm:size-24 sm:text-5xl",
                 "border-slate-600/80 bg-slate-800/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900",
@@ -239,6 +261,11 @@ export function TicTacToe() {
           Reset Scores
         </Button>
       </div>
+
+      <p className="max-w-sm text-center text-xs leading-relaxed text-slate-500">
+        Get three in a row to win. Use arrow keys to move between cells, then
+        Enter or Space to place a mark.
+      </p>
     </div>
   );
 }
